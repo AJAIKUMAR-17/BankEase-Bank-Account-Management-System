@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Bank Account</title>
+
+    <style>
+        body {
+            background: #F1F5F2;
+            font-family: Arial, sans-serif;
+            color: #253746;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(37,55,70,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #253746;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #78A6A3;
+            color: #253746;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #253746;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Create New Bank Account</h2>
+
+    <form action="/create-account" method="post">
+
+        <label>Account Holder Name</label>
+        <input type="text" name="accountHolderName" required>
+
+        <label>Account Number</label>
+        <input type="text" name="accountNumber" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phoneNumber" required>
+
+        <label>Account Type</label>
+        <select name="accountType" required>
+            <option value="">Select Account Type</option>
+            <option value="Savings">Savings Account</option>
+            <option value="Current">Current Account</option>
+        </select>
+
+        <button type="submit">Create Account</button>
+
+    </form>
+
+    <a href="/">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

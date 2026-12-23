@@ -1,0 +1,14 @@
+# Maven
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Logs
+*.log
+
+# Environment and secret files
+.env
+application-local.properties

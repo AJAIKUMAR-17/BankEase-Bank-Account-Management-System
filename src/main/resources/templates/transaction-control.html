@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Control</title>
+
+    <style>
+        body {
+            background: #F1F5F2;
+            font-family: Arial, sans-serif;
+            color: #253746;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(37,55,70,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        p {
+            text-align: center;
+            color: #718087;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .freeze {
+            background: #253746;
+            color: white;
+        }
+
+        .unfreeze {
+            background: #78A6A3;
+            color: #253746;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #253746;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Transaction Control</h2>
+
+    <p>Manage your bank account transaction status.</p>
+
+    <form action="/freeze-account" method="post">
+
+        <label>Account Number</label>
+
+        <input type="text"
+               name="accountNumber"
+               placeholder="Enter account number"
+               required>
+
+        <button type="submit" class="freeze">
+            Freeze Account
+        </button>
+
+    </form>
+
+    <form action="/unfreeze-account" method="post">
+
+        <input type="text"
+               name="accountNumber"
+               placeholder="Enter account number"
+               required>
+
+        <button type="submit" class="unfreeze">
+            Unfreeze Account
+        </button>
+
+    </form>
+
+    <a href="/">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Account - BankEase</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F1F5F2;
+            color: #253746;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #253746;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #253746;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Update Account Details</h2>
+
+    <form action="/update-account" method="post">
+
+        <label>Account Number</label>
+        <input type="text"
+               name="accountNumber"
+               placeholder="Enter account number"
+               required>
+
+        <label>Account Holder Name</label>
+        <input type="text"
+               name="accountHolderName"
+               placeholder="Enter new name"
+               required>
+
+        <label>Email Address</label>
+        <input type="email"
+               name="email"
+               placeholder="Enter new email"
+               required>
+
+        <label>Phone Number</label>
+        <input type="text"
+               name="phoneNumber"
+               placeholder="Enter new phone number"
+               required>
+
+        <label>Account Type</label>
+        <select name="accountType" required>
+            <option value="">Select Account Type</option>
+            <option value="Savings">Savings</option>
+            <option value="Current">Current</option>
+        </select>
+
+        <button type="submit">Update Account</button>
+
+    </form>
+
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

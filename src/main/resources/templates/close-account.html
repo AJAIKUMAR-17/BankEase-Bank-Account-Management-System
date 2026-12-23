@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Close Account - BankEase</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F1F5F2;
+            color: #253746;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 70px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #C0392B;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            margin-top: 20px;
+            color: #253746;
+            text-decoration: none;
+        }
+
+        .warning {
+            color: #C0392B;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Close Bank Account</h2>
+    <p th:if="${error}"th:text="${error}"style="color: red; text-align: center;"> </p>
+
+    <p class="warning">
+        Warning: Closing an account will block future transactions.
+    </p>
+
+    <form action="/close-account" method="post">
+
+        <input type="text"
+               name="accountNumber"
+               placeholder="Enter Account Number"
+               required>
+
+        <button type="submit"
+                onclick="return confirm('Are you sure you want to close this account?')">
+            Close Account
+        </button>
+
+    </form>
+
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BankEase | Bank Account Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F1F5F2;
+            color: #253746;
+        }
+
+        /* Navigation */
+        nav {
+            background: #253746;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav h2 {
+            font-size: 25px;
+            letter-spacing: 1px;
+        }
+
+        nav span {
+            color: #78A6A3;
+        }
+
+        nav p {
+            font-size: 14px;
+            color: #DCE7E5;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(
+                135deg,
+                #253746,
+                #355766
+            );
+            color: white;
+            text-align: center;
+            padding: 85px 20px;
+        }
+
+        .hero .tagline {
+            display: inline-block;
+            background: rgba(120, 166, 163, 0.2);
+            color: #B9DAD5;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: #DCE7E5;
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .hero button {
+            background: #78A6A3;
+            color: #253746;
+            border: none;
+            padding: 14px 27px;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero button:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* Services */
+        .section {
+            padding: 65px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #718087;
+            font-size: 15px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(240px, 1fr)
+            );
+            gap: 24px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 23px;
+            border-radius: 13px;
+            text-align: center;
+            border: 1px solid #E1EAE7;
+            box-shadow: 0 4px 15px rgba(37, 55, 70, 0.06);
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(37, 55, 70, 0.12);
+            border-color: #78A6A3;
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #E5F0ED;
+            border-radius: 12px;
+            font-size: 25px;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            font-size: 18px;
+            color: #253746;
+        }
+
+        .card p {
+            color: #718087;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 45px;
+            margin-bottom: 20px;
+        }
+
+        .card button {
+            background: #78A6A3;
+            color: #253746;
+            border: none;
+            padding: 11px 19px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card button:hover {
+            background: #253746;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #253746;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        footer p {
+            font-size: 14px;
+            color: #DCE7E5;
+            line-height: 1.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+
+            nav {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .hero {
+                padding: 65px 18px;
+            }
+
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .section {
+                padding: 45px 6%;
+            }
+
+            .section-heading h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h2>Bank<span>Ease</span></h2>
+        <p>Bank Account Management System</p>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="tagline">
+            SIMPLE • SMART • SECURE
+        </div>
+
+        <h1>Welcome to BankEase</h1>
+
+        <p>
+            Your banking activities, all in one place.<br>
+            Manage accounts and transactions with ease.
+        </p>
+
+        <button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+            Explore Services →
+        </button>
+
+    </section>
+
+    <!-- Banking Services -->
+    <section class="section" id="services">
+
+        <div class="section-heading">
+            <h2>Our Banking Services</h2>
+            <p>Choose a service to manage your bank account.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-icon">🏦</div>
+                <h3>Create Account</h3>
+                <p>Open a new bank account easily.</p>
+                <button onclick="window.location.href='/create-account'">
+                    Create Account
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👤</div>
+                <h3>View Account</h3>
+                <p>Check your account details and balance.</p>
+                <button onclick="window.location.href='/view-account'">
+                    View Account
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <h3>Deposit Money</h3>
+                <p>Add money to your bank account.</p>
+                <button onclick="window.location.href='/deposit'">
+                    Deposit
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💸</div>
+                <h3>Withdraw Money</h3>
+                <p>Withdraw money from your account.</p>
+                <button onclick="window.location.href='/withdraw'">
+                    Withdraw
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📋</div>
+                <h3>Transaction History</h3>
+                <p>View your previous account transactions.</p>
+                <button onclick="window.location.href='/transaction-history-search'">
+                    View History
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔐</div>
+                <h3>Transaction Control</h3>
+                <p>Manage transaction permissions and account status.</p>
+                <button onclick="window.location.href='/transaction-control'">
+                    Manage
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔄</div>
+                <h3>Money Transfer</h3>
+                <p>Transfer money between two bank accounts.</p>
+                <button onclick="window.location.href='/transfer'">
+                    Transfer Money
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">✏️</div>
+                <h3>Update Account</h3>
+                <p>Update your account holder details and contact information.</p>
+                <button onclick="window.location.href='/update-account'">
+                    Update Details
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🚪</div>
+                <h3>Close Account</h3>
+                <p>Close your bank account and block future transactions.</p>
+                <button onclick="window.location.href='/close-account'">
+                    Close Account
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>BankEase | Bank Account Management System</p>
+        <p>Demo Banking Application | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

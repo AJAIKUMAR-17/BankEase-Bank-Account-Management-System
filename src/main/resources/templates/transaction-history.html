@@ -1,0 +1,137 @@
+```html
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History - BankEase</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F1F5F2;
+            color: #253746;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #253746;
+        }
+
+        .account {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #253746;
+            color: white;
+        }
+
+        .deposit {
+            color: #16803C;
+            font-weight: bold;
+        }
+
+        .withdrawal {
+            color: #C0392B;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #78A6A3;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Transaction History</h1>
+
+    <div class="account">
+        <h3>Account Holder:
+            <span th:text="${account.accountHolderName}"></span>
+        </h3>
+
+        <p>Account Number:
+            <span th:text="${account.accountNumber}"></span>
+        </p>
+
+        <p>Current Balance: ₹
+            <span th:text="${account.balance}"></span>
+        </p>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Date & Time</th>
+            <th>Transaction Type</th>
+            <th>Amount</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="transaction : ${transactions}">
+            <td th:text="${transaction.transactionDate}"></td>
+
+            <td th:text="${transaction.transactionType}"
+                th:class="${transaction.transactionType == 'DEPOSIT' ? 'deposit' : 'withdrawal'}">
+            </td>
+
+            <td>
+                ₹<span th:text="${transaction.amount}"></span>
+            </td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(transactions)}">
+            <td colspan="3" class="empty">
+                No transactions found.
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a href="/" class="back">Back to Home</a>
+
+</div>
+
+</body>
+</html>
+```
