@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History | BankEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F1F5F2;
+            color: #253746;
+        }
+
+        header {
+            background: #253746;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 span {
+            color: #78A6A3;
+        }
+
+        .back-link {
+            color: #B9DAD5;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 25px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #718087;
+        }
+
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 4px 15px rgba(37, 55, 70, 0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #E1EAE7;
+        }
+
+        th {
+            background: #E5F0ED;
+            color: #253746;
+        }
+
+        .amount {
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #718087;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #718087;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+
+            .table-container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Bank<span>Ease</span></h2>
+    <a class="back-link" href="/customer/dashboard">
+        ← Back to Dashboard
+    </a>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Transaction History</h1>
+        <p>View your recent banking transactions.</p>
+    </div>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Transaction Type</th>
+                    <th>Amount</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="transaction : ${transactions}">
+                    <td th:text="${transaction.id}"></td>
+
+                    <td th:text="${transaction.transactionType}"></td>
+
+                    <td class="amount"
+                        th:text="${transaction.amount}">
+                    </td>
+
+                    <td th:text="${transaction.transactionDate}"></td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(transactions)}">
+                    <td colspan="4" class="empty">
+                        No transactions found.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<footer>
+    BankEase | Customer Banking Portal
+</footer>
+
+</body>
+</html>

@@ -9,4 +9,7 @@ public interface BankAccountRepository extends JpaRepository<BankAccount, Long> 
     Optional<BankAccount> findByAccountNumber(String accountNumber);
 
     boolean existsByAccountNumber(String accountNumber);
+
+    Optional<BankAccount> findByAccountNumberAndEmailIgnoreCase(
+            String accountNumber, String email);
 }

@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Transfer | BankEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F1F5F2;
+            color: #253746;
+        }
+
+        header {
+            background: #253746;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 span {
+            color: #78A6A3;
+        }
+
+        .back-link {
+            color: #B9DAD5;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .transfer-card {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(37, 55, 70, 0.08);
+        }
+
+        h1 {
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #718087;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        .account-info {
+            background: #E5F0ED;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .account-info p {
+            margin: 7px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #CBD8D5;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #78A6A3;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #253746;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #355766;
+        }
+
+        .error {
+            background: #FCE8E8;
+            color: #B42318;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        .success {
+            background: #E5F0ED;
+            color: #176B50;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        footer {
+            text-align: center;
+            color: #718087;
+            padding: 22px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin: 20px auto;
+            }
+
+            .transfer-card {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Bank<span>Ease</span></h2>
+    <a href="/customer/dashboard" class="back-link">
+        ← Dashboard
+    </a>
+</header>
+
+<div class="container">
+
+    <div class="transfer-card">
+
+        <h1>Money Transfer</h1>
+
+        <p class="subtitle">
+            Transfer money securely from your account to another BankEase account.
+        </p>
+
+        <div class="account-info">
+            <p><strong>Your Account:</strong>
+                <span th:text="${account.accountNumber}"></span>
+            </p>
+
+            <p><strong>Account Holder:</strong>
+                <span th:text="${account.accountHolderName}"></span>
+            </p>
+
+            <p><strong>Available Balance:</strong>
+                ₹ <span th:text="${account.balance}"></span>
+            </p>
+        </div>
+
+        <div th:if="${error}" class="error"
+             th:text="${error}">
+        </div>
+
+        <div th:if="${param.success}" class="success">
+            Money transferred successfully!
+        </div>
+
+        <form th:action="@{/customer/transfer}" method="post">
+
+            <label for="toAccountNumber">
+                Receiver Account Number
+            </label>
+
+            <input type="text"
+                   id="toAccountNumber"
+                   name="toAccountNumber"
+                   placeholder="Enter receiver account number"
+                   required>
+
+            <label for="amount">
+                Transfer Amount (₹)
+            </label>
+
+            <input type="number"
+                   id="amount"
+                   name="amount"
+                   placeholder="Enter amount"
+                   min="0.01"
+                   step="0.01"
+                   required>
+
+            <button type="submit">
+                Transfer Money
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer>
+    BankEase | Your Banking, Made Simple
+</footer>
+
+</body>
+</html>
