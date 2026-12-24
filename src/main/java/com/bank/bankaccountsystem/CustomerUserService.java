@@ -75,8 +75,46 @@ public class CustomerUserService {
 
         return customerRepository.save(customer);
     }
+
     public CustomerUser getCustomerByUsername(String username) {
-        return customerRepository.findByUsername(username).orElseThrow(() -> new IllegalArgumentException("Customer account not found!"));
+        return customerRepository.findByUsername(username)
+                .orElseThrow(() -> new IllegalArgumentException("Customer account not found!"));
+    }
+
+    @Transactional
+    public void changePassword(
+            String username,
+            String currentPassword,
+            String newPassword,
+            String confirmPassword) {
+
+        CustomerUser customer = getCustomerByUsername(username);
+
+        if (!passwordEncoder.matches(
+                currentPassword, customer.getPassword())) {
+            throw new IllegalArgumentException(
+                    "Current password is incorrect!");
+        }
+
+        if (newPassword == null || newPassword.length() < 8) {
+            throw new IllegalArgumentException(
+                    "New password must contain at least 8 characters!");
+        }
+
+        if (!newPassword.equals(confirmPassword)) {
+            throw new IllegalArgumentException(
+                    "New passwords do not match!");
+        }
+
+        if (passwordEncoder.matches(
+                newPassword, customer.getPassword())) {
+            throw new IllegalArgumentException(
+                    "New password must be different from current password!");
+        }
+
+        customer.setPassword(passwordEncoder.encode(newPassword));
+
+        customerRepository.save(customer);
     }
 
 }

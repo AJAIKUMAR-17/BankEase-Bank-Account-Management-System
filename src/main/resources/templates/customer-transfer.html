@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Money Transfer | BankEase</title>
 
     <style>
@@ -22,120 +22,184 @@
         header {
             background: #253746;
             color: white;
-            padding: 22px 8%;
+            padding: 20px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        header h2 span {
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .brand span {
             color: #78A6A3;
         }
 
         .back-link {
             color: #B9DAD5;
             text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            color: white;
         }
 
         .container {
-            max-width: 600px;
+            max-width: 650px;
             margin: 45px auto;
             padding: 20px;
         }
 
         .transfer-card {
             background: white;
-            padding: 35px;
-            border-radius: 14px;
-            box-shadow: 0 4px 18px rgba(37, 55, 70, 0.08);
+            padding: 38px;
+            border-radius: 17px;
+            box-shadow: 0 8px 25px rgba(37, 55, 70, 0.09);
+        }
+
+        .transfer-icon {
+            width: 55px;
+            height: 55px;
+            background: #E5F0ED;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin-bottom: 20px;
         }
 
         h1 {
-            margin-bottom: 12px;
+            font-size: 27px;
+            margin-bottom: 10px;
         }
 
         .subtitle {
             color: #718087;
             margin-bottom: 28px;
-            line-height: 1.5;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .section-heading {
+            font-size: 16px;
+            margin-bottom: 15px;
         }
 
         .account-info {
-            background: #E5F0ED;
-            padding: 16px;
-            border-radius: 8px;
-            margin-bottom: 25px;
+            background: linear-gradient(135deg, #253746, #426B70);
+            color: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 28px;
         }
 
         .account-info p {
-            margin: 7px 0;
+            margin: 10px 0;
+            font-size: 14px;
+            overflow-wrap: anywhere;
         }
 
-        label {
-            display: block;
-            margin-bottom: 8px;
+        .account-info strong {
+            color: #B9DAD5;
+        }
+
+        .account-balance {
+            font-size: 20px !important;
             font-weight: bold;
-        }
-
-        input {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #CBD8D5;
-            border-radius: 7px;
-            margin-bottom: 22px;
-            font-size: 15px;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #78A6A3;
-        }
-
-        button {
-            width: 100%;
-            padding: 14px;
-            background: #253746;
-            color: white;
-            border: none;
-            border-radius: 7px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #355766;
         }
 
         .error {
             background: #FCE8E8;
             color: #B42318;
-            padding: 12px;
-            border-radius: 7px;
+            padding: 13px;
+            border-radius: 8px;
             margin-bottom: 18px;
+            font-size: 14px;
         }
 
         .success {
-            background: #E5F0ED;
+            background: #E5F5EC;
             color: #176B50;
-            padding: 12px;
-            border-radius: 7px;
+            padding: 13px;
+            border-radius: 8px;
             margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #CBD8D5;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #78A6A3;
+            box-shadow: 0 0 0 3px rgba(120, 166, 163, 0.15);
+        }
+
+        .transfer-btn {
+            width: 100%;
+            padding: 15px;
+            background: #253746;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .transfer-btn:hover {
+            background: #78A6A3;
+        }
+
+        .security-note {
+            text-align: center;
+            color: #718087;
+            font-size: 12px;
+            margin-top: 20px;
         }
 
         footer {
             text-align: center;
             color: #718087;
-            padding: 22px;
+            padding: 25px;
+            font-size: 13px;
         }
 
         @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
             .container {
                 margin: 20px auto;
             }
 
             .transfer-card {
-                padding: 23px;
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 23px;
             }
         }
     </style>
@@ -144,7 +208,8 @@
 <body>
 
 <header>
-    <h2>Bank<span>Ease</span></h2>
+    <div class="brand">Bank<span>Ease</span></div>
+
     <a href="/customer/dashboard" class="back-link">
         ← Dashboard
     </a>
@@ -154,33 +219,47 @@
 
     <div class="transfer-card">
 
+        <div class="transfer-icon">💸</div>
+
         <h1>Money Transfer</h1>
 
         <p class="subtitle">
-            Transfer money securely from your account to another BankEase account.
+            Transfer money securely from your account
+            to another BankEase account.
         </p>
 
+        <h3 class="section-heading">Sender Account Details</h3>
+
         <div class="account-info">
-            <p><strong>Your Account:</strong>
+
+            <p>
+                <strong>Account Number:</strong>
                 <span th:text="${account.accountNumber}"></span>
             </p>
 
-            <p><strong>Account Holder:</strong>
+            <p>
+                <strong>Account Holder:</strong>
                 <span th:text="${account.accountHolderName}"></span>
             </p>
 
-            <p><strong>Available Balance:</strong>
+            <p class="account-balance">
+                Available Balance:
                 ₹ <span th:text="${account.balance}"></span>
             </p>
+
         </div>
 
-        <div th:if="${error}" class="error"
+        <div th:if="${error}"
+             class="error"
              th:text="${error}">
         </div>
 
-        <div th:if="${param.success}" class="success">
-            Money transferred successfully!
+        <div th:if="${param.success}"
+             class="success">
+            ✓ Money transferred successfully!
         </div>
+
+        <h3 class="section-heading">Transfer Details</h3>
 
         <form th:action="@{/customer/transfer}" method="post">
 
@@ -206,11 +285,15 @@
                    step="0.01"
                    required>
 
-            <button type="submit">
-                Transfer Money
+            <button type="submit" class="transfer-btn">
+                Transfer Money →
             </button>
 
         </form>
+
+        <p class="security-note">
+            🔒 Please verify the receiver account number before transferring.
+        </p>
 
     </div>
 

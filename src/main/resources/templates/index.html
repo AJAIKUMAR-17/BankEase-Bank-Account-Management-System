@@ -19,7 +19,6 @@
             color: #253746;
         }
 
-        /* Navigation */
         nav {
             background: #253746;
             color: white;
@@ -45,7 +44,6 @@
             color: #DCE7E5;
         }
 
-        /* Hero Section */
         .hero {
             background: linear-gradient(
                 135deg,
@@ -96,7 +94,6 @@
             transform: translateY(-3px);
         }
 
-        /* Services */
         .section {
             padding: 65px 8%;
         }
@@ -198,7 +195,6 @@
             line-height: 1.8;
         }
 
-        /* Responsive */
         @media (max-width: 600px) {
 
             nav {
@@ -231,13 +227,11 @@
 
 <body>
 
-    <!-- Navigation -->
     <nav>
         <h2>Bank<span>Ease</span></h2>
         <p>Bank Account Management System</p>
     </nav>
 
-    <!-- Hero Section -->
     <section class="hero">
 
         <div class="tagline">
@@ -257,7 +251,6 @@
 
     </section>
 
-    <!-- Banking Services -->
     <section class="section" id="services">
 
         <div class="section-heading">
@@ -267,86 +260,7 @@
 
         <div class="cards">
 
-            <div class="card">
-                <div class="card-icon">🏦</div>
-                <h3>Create Account</h3>
-                <p>Open a new bank account easily.</p>
-                <button onclick="window.location.href='/create-account'">
-                    Create Account
-                </button>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">👤</div>
-                <h3>View Account</h3>
-                <p>Check your account details and balance.</p>
-                <button onclick="window.location.href='/view-account'">
-                    View Account
-                </button>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">💰</div>
-                <h3>Deposit Money</h3>
-                <p>Add money to your bank account.</p>
-                <button onclick="window.location.href='/deposit'">
-                    Deposit
-                </button>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">💸</div>
-                <h3>Withdraw Money</h3>
-                <p>Withdraw money from your account.</p>
-                <button onclick="window.location.href='/withdraw'">
-                    Withdraw
-                </button>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">📋</div>
-                <h3>Transaction History</h3>
-                <p>View your previous account transactions.</p>
-                <button onclick="window.location.href='/transaction-history-search'">
-                    View History
-                </button>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">🔐</div>
-                <h3>Transaction Control</h3>
-                <p>Manage transaction permissions and account status.</p>
-                <button onclick="window.location.href='/transaction-control'">
-                    Manage
-                </button>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">🔄</div>
-                <h3>Money Transfer</h3>
-                <p>Transfer money between two bank accounts.</p>
-                <button onclick="window.location.href='/transfer'">
-                    Transfer Money
-                </button>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">✏️</div>
-                <h3>Update Account</h3>
-                <p>Update your account holder details and contact information.</p>
-                <button onclick="window.location.href='/update-account'">
-                    Update Details
-                </button>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">🚪</div>
-                <h3>Close Account</h3>
-                <p>Close your bank account and block future transactions.</p>
-                <button onclick="window.location.href='/close-account'">
-                    Close Account
-                </button>
-            </div>
+            
             <div class="card">
                 <div class="card-icon">👨‍💻</div>
                 <h3>Customer Banking</h3>
@@ -356,12 +270,18 @@
                 <button onclick="window.location.href='/customer/register'">Register Now
                 </button>
             </div>
+            <div class="card">
+                <div class="card-icon">👨‍💼</div>
+                <h3>Employee Banking</h3>
+                <p>Access employee services and manage customer bank accounts.</p>
+                <button onclick="window.location.href='/employee/login'">Employee Login
+                </button>
+            </div>
 
         </div>
 
     </section>
 
-    <!-- Footer -->
     <footer>
         <p>BankEase | Bank Account Management System</p>
         <p>Demo Banking Application | All Rights Reserved</p>

@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Dashboard | BankEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F1F5F2;
+            color: #253746;
+        }
+
+        header {
+            background: #253746;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome p {
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(37, 55, 70, 0.08);
+        }
+
+        .card h3 {
+            color: #78A6A3;
+            margin-bottom: 12px;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 16px;
+            background: #253746;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .card a:hover {
+            background: #78A6A3;
+        }
+
+        .logout-btn {
+            background: #78A6A3;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>BankEase | Employee Portal</h1>
+
+    <form th:action="@{/employee/logout}" method="post">
+        <button class="logout-btn" type="submit">Logout</button>
+    </form>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome to Employee Dashboard</h2>
+        <p>Manage customer banking services from one place.</p>
+    </div>
+
+    <div class="services">
+
+        <div class="card">
+            <h3>🏦 Create Account</h3>
+            <p>Create a new bank account for a customer.</p>
+            <a href="/create-account">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>🔍 View Account</h3>
+            <p>Search and view customer account details.</p>
+            <a href="/view-account">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>💰 Deposit</h3>
+            <p>Deposit money into a customer account.</p>
+            <a href="/deposit">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>💸 Withdraw</h3>
+            <p>Process customer withdrawals.</p>
+            <a href="/withdraw">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>🔒 Transaction Control</h3>
+            <p>Freeze or activate customer accounts.</p>
+            <a href="/transaction-control">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>📋 Transaction History</h3>
+            <p>View customer transaction records.</p>
+            <a href="/transaction-history-search">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>🔄 Money Transfer</h3>
+            <p>Process account-to-account transfers.</p>
+            <a href="/transfer">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>✏️ Update Account</h3>
+            <p>Update customer account information.</p>
+            <a href="/update-account">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>❌ Close Account</h3>
+            <p>Close an eligible customer account.</p>
+            <a href="/close-account">Open</a>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    BankEase | Employee Banking Management
+</footer>
+
+</body>
+</html>

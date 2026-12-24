@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Customer Registration | BankEase</title>
 
     <style>
@@ -20,134 +20,301 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 25px;
         }
 
-        .register-box {
-            background: white;
+        .register-container {
             width: 100%;
-            max-width: 430px;
-            padding: 35px;
-            border-radius: 14px;
-            box-shadow: 0 5px 20px rgba(37, 55, 70, 0.12);
+            max-width: 950px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(37, 55, 70, 0.12);
         }
 
-        h1 {
+        .left-panel {
+            background: linear-gradient(145deg, #253746, #426B70, #78A6A3);
+            color: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .brand span {
+            color: #B9E0D9;
+        }
+
+        .left-panel h2 {
+            font-size: 29px;
+            line-height: 1.4;
+            margin-bottom: 18px;
+        }
+
+        .left-panel p {
+            color: #E1EFEC;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .right-panel {
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-panel h1 {
             color: #253746;
-            text-align: center;
+            font-size: 27px;
             margin-bottom: 10px;
         }
 
         .subtitle {
-            color: #78A6A3;
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .error {
+            background: #FCE8E6;
+            color: #C0392B;
+            padding: 11px;
+            border-radius: 7px;
             text-align: center;
-            margin-bottom: 25px;
+            font-size: 13px;
+            margin-bottom: 15px;
         }
 
         label {
             display: block;
             color: #253746;
-            margin: 15px 0 7px;
+            margin: 15px 0 8px;
+            font-size: 14px;
             font-weight: bold;
         }
 
         input {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 7px;
+            padding: 13px;
+            border: 1px solid #D5DEDA;
+            border-radius: 8px;
             outline: none;
+            font-size: 14px;
+            transition: 0.3s;
         }
 
         input:focus {
             border-color: #78A6A3;
+            box-shadow: 0 0 0 3px rgba(120, 166, 163, 0.15);
         }
 
-        button {
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #426B70;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .register-btn {
             width: 100%;
-            padding: 13px;
+            padding: 14px;
             margin-top: 25px;
             background: #253746;
             color: white;
             border: none;
-            border-radius: 7px;
-            font-size: 16px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
             cursor: pointer;
+            transition: 0.3s;
         }
 
-        button:hover {
+        .register-btn:hover {
             background: #78A6A3;
-        }
-
-        .error {
-            color: #c0392b;
-            text-align: center;
-            margin-bottom: 15px;
         }
 
         .login-link {
             text-align: center;
-            margin-top: 20px;
-            color: #253746;
+            margin-top: 23px;
+            color: #64748b;
+            font-size: 14px;
         }
 
         a {
-            color: #78A6A3;
+            color: #426B70;
             font-weight: bold;
             text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            .register-container {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+            }
+
+            .left-panel {
+                padding: 30px;
+                text-align: center;
+            }
+
+            .brand {
+                margin-bottom: 18px;
+            }
+
+            .left-panel h2 {
+                font-size: 23px;
+            }
+
+            .right-panel {
+                padding: 30px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="register-box">
+<div class="register-container">
 
-    <h1>BankEase</h1>
-    <p class="subtitle">Customer Registration</p>
+    <div class="left-panel">
 
-    <p class="error"
-       th:if="${error}"
-       th:text="${error}">
-    </p>
+        <div class="brand">Bank<span>Ease</span></div>
 
-    <form th:action="@{/customer/register}" method="post">
+        <h2>Start Your Banking Journey</h2>
 
-        <label>Bank Account Number</label>
-        <input type="text"
-               name="accountNumber"
-               placeholder="Enter your account number"
-               required>
+        <p>
+            Create your BankEase customer login
+            and access your banking services easily.
+            Simple, convenient and secure banking
+            starts here.
+        </p>
 
-        <label>Registered Email</label>
-        <input type="email"
-               name="email"
-               placeholder="Enter your registered email"
-               required>
+    </div>
 
-        <label>Username</label>
-        <input type="text"
-               name="username"
-               placeholder="Create a username"
-               required>
+    <div class="right-panel">
 
-        <label>Password</label>
-        <input type="password"
-               name="password"
-               placeholder="Create a password"
-               minlength="8"
-               required>
+        <h1>Create Account</h1>
 
-        <button type="submit">Create Customer Account</button>
+        <p class="subtitle">
+            Enter your bank account details to register.
+        </p>
 
-    </form>
+        <p class="error"
+           th:if="${error}"
+           th:text="${error}">
+        </p>
 
-    <p class="login-link">
-        Already registered?
-        <a th:href="@{/customer/login}">Login here</a>
-    </p>
+        <form th:action="@{/customer/register}" method="post">
+
+            <label>Bank Account Number</label>
+
+            <input type="text"
+                   name="accountNumber"
+                   placeholder="Enter your account number"
+                   required>
+
+            <label>Registered Email</label>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Enter your registered email"
+                   required>
+
+            <label>Username</label>
+
+            <input type="text"
+                   name="username"
+                   placeholder="Create a username"
+                   autocomplete="username"
+                   required>
+
+            <label>Password</label>
+
+            <div class="password-wrapper">
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Create a password"
+                       minlength="8"
+                       autocomplete="new-password"
+                       required>
+
+                <button type="button"
+                        class="toggle-password"
+                        onclick="togglePassword()">
+                    Show
+                </button>
+
+            </div>
+
+            <button type="submit" class="register-btn">
+                Create Customer Account
+            </button>
+
+        </form>
+
+        <p class="login-link">
+            Already registered?
+            <a th:href="@{/customer/login}">Login here</a>
+        </p>
+
+        <p class="back-link">
+            <a th:href="@{/}">← Back to Home</a>
+        </p>
+
+    </div>
 
 </div>
+
+<script>
+    function togglePassword() {
+
+        const password = document.getElementById("password");
+        const button = document.querySelector(".toggle-password");
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "Hide";
+        } else {
+            password.type = "password";
+            button.textContent = "Show";
+        }
+    }
+</script>
 
 </body>
 </html>

@@ -24,9 +24,8 @@ public class BankAccountController {
     @PostMapping("/create-account")
     public String createAccount(@ModelAttribute BankAccount account) {
         service.createAccount(account);
-        return "redirect:/";
+        return "redirect:/employee/dashboard";
     }
-
     
     @GetMapping("/view-account")
     public String viewAccountPage() {

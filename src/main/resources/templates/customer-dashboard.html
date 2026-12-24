@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,22 +29,35 @@
             align-items: center;
         }
 
-        header h1 {
-            font-size: 25px;
+        .brand {
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: #78A6A3;
         }
 
         .logout-btn {
             background: #78A6A3;
             color: white;
-            padding: 10px 18px;
+            padding: 11px 22px;
             border: none;
-            border-radius: 6px;
+            border-radius: 7px;
             cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #5D8D89;
+            transform: translateY(-2px);
         }
 
         .container {
-            width: 90%;
-            max-width: 1100px;
+            width: 88%;
+            max-width: 1150px;
             margin: 40px auto;
         }
 
@@ -53,47 +66,85 @@
         }
 
         .welcome h2 {
-            margin-bottom: 8px;
+            font-size: 28px;
+            margin-bottom: 9px;
         }
 
         .welcome p {
             color: #64748b;
+            font-size: 15px;
         }
 
         .balance-card {
-            background: linear-gradient(135deg, #253746, #78A6A3);
+            background: linear-gradient(135deg, #253746, #426B70, #78A6A3);
             color: white;
-            padding: 35px;
-            border-radius: 15px;
-            margin-bottom: 30px;
+            padding: 38px;
+            border-radius: 18px;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 25px rgba(37, 55, 70, 0.15);
+            position: relative;
+            overflow: hidden;
         }
 
-        .balance-card p {
-            margin-bottom: 12px;
+        .balance-card::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 35px solid rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            right: -45px;
+            top: -75px;
+        }
+
+        .balance-label {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #E2F0EE;
         }
 
         .balance {
-            font-size: 35px;
+            font-size: 38px;
             font-weight: bold;
         }
 
-        .details {
+        .balance-note {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #E2F0EE;
+        }
+
+        .section-title {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        hi {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(2, 1fr);
             gap: 20px;
+            margin-bottom: 40px;
         }
 
         .detail-card {
             background: white;
             padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(37, 55, 70, 0.08);
+            border-radius: 13px;
+            box-shadow: 0 4px 14px rgba(37, 55, 70, 0.06);
+            border: 1px solid #E2EAE7;
+            transition: 0.3s;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(37, 55, 70, 0.10);
         }
 
         .detail-card h3 {
             color: #78A6A3;
             margin-bottom: 12px;
-            font-size: 15px;
+            font-size: 14px;
+            font-weight: bold;
         }
 
         .detail-card p {
@@ -102,107 +153,214 @@
             overflow-wrap: anywhere;
         }
 
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .action-card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid #E2EAE7;
+            box-shadow: 0 4px 14px rgba(37, 55, 70, 0.06);
+            transition: 0.3s;
+        }
+
+        .action-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(37, 55, 70, 0.10);
+        }
+
+        .action-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .action-card h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .action-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            display: inline-block;
+            background: #253746;
+            color: white;
+            padding: 11px 19px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #78A6A3;
+        }
+
         footer {
             text-align: center;
             padding: 25px;
-            color: #64748b;
+            margin-top: 45px;
+            background: #253746;
+            color: #DCE7E4;
+            font-size: 13px;
         }
 
-        @media(max-width: 600px) {
+        @media(max-width: 650px) {
             header {
-                padding: 18px;
+                padding: 18px 5%;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+
+            .container {
+                width: 90%;
+                margin: 30px auto;
+            }
+
+            .welcome h2 {
+                font-size: 23px;
+            }
+
+            .balance-card {
+                padding: 28px;
             }
 
             .balance {
-                font-size: 27px;
+                font-size: 29px;
+            }
+
+            .details,
+            .actions {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 
 <body>
-
-<header>
-    <h1>BankEase</h1>
-
-    <form th:action="@{/customer/logout}" method="post">
-        <button class="logout-btn" type="submit">Logout</button>
-    </form>
-</header>
-
-<div class="container">
-
-    <div class="welcome">
-        <h2>
-            Welcome,
-            <span th:text="${account.accountHolderName}"></span>!
-        </h2>
-        <p>Welcome to your personal banking dashboard.</p>
-    </div>
-
-    <div class="balance-card">
-        <p>Available Account Balance</p>
-
-        <div class="balance">
-            ₹ <span th:text="${account.balance}"></span>
+    <header>
+        <div class="brand">Bank<span>Ease</span></div>
+        <form th:action="@{/customer/logout}" method="post">
+            <button class="logout-btn" type="submit">Logout</button>
+        </form>
+    </header>
+    <div class="container">
+        <div class="welcome">
+            <h2>
+                Welcome,
+                <span th:text="${account.accountHolderName}"></span>!
+            </h2>
+            <p>Manage your banking activities from one place.</p>
         </div>
+
+        <div class="balance-card">
+            <p class="balance-label">Available Account Balance</p>
+            <div class="balance">
+                ₹ <span th:text="${account.balance}"></span>
+            </div>
+        </div>
+        <p class="balance-note">Your BankEase account overview</p>
     </div>
+
+    <h2 class="section-title">Account Information</h2>
 
     <div class="details">
 
         <div class="detail-card">
-            <h3>Account Number</h3>
+            <h3>ACCOUNT NUMBER</h3>
             <p th:text="${account.accountNumber}"></p>
         </div>
 
         <div class="detail-card">
-            <h3>Account Holder</h3>
+            <h3>ACCOUNT HOLDER</h3>
             <p th:text="${account.accountHolderName}"></p>
         </div>
 
         <div class="detail-card">
-            <h3>Account Type</h3>
+            <h3>ACCOUNT TYPE</h3>
             <p th:text="${account.accountType}"></p>
         </div>
 
         <div class="detail-card">
-            <h3>Account Status</h3>
+            <h3>ACCOUNT STATUS</h3>
             <p th:text="${account.accountStatus}"></p>
         </div>
-        <div class="details" style="margin-top: 25px;">
-            <div class="detail-card">
-            <h3>📋 Transaction History</h3>
-            <p style="font-size: 14px; font-weight: normal; margin-bottom: 15px;"> View all your previous banking transactions.</p>
-            <a href="/customer/transactions"style="display: inline-block;
-                background: #253746;
-                  color: white;
-                  padding: 11px 18px;
-                  border-radius: 6px;
-                  text-decoration: none;">
-                  View Transactions
+
+    </div>
+
+    <h2 class="section-title">Quick Actions</h2>
+
+    <div class="actions">
+
+        <div class="action-card">
+            <div class="action-icon">📋</div>
+            <h3>Transaction History</h3>
+            <p>
+                View your previous banking transactions
+                and keep track of your account activity.
+            </p>
+            <a href="/customer/transactions" class="action-btn"> View Transactions</a>
+        </div>
+        <div class="action-card">
+            <div class="action-icon">💸</div>
+
+            <h3>Money Transfer</h3>
+
+            <p>
+                Transfer money securely to another
+                BankEase account.
+            </p>
+
+            <a href="/customer/transfer" class="action-btn">
+                Transfer Money
             </a>
         </div>
-        <div class="detail-card">
-            <h3>💸 Money Transfer</h3>
+        <div class="action-card">
+            <div class="action-icon">📄</div>
 
-            <p style="font-size: 14px; font-weight: normal; margin-bottom: 15px;">Transfer money securely to another BankEase account.</p>
-            <a href="/customer/transfer" style="display: inline-block;
-                  background: #253746;
-                  color: white;
-                  padding: 11px 18px;
-                  border-radius: 6px;
-                  text-decoration: none;">
-                  Transfer Money
+            <h3>Download Account Statement</h3>
+
+            <p>
+                Download your account transaction history
+                as a PDF document.
+            </p>
+
+            <a href="/customer/statement/download" class="action-btn">
+                Download PDF
+            </a>
+        </div>
+        <div class="action-card">
+            <div class="action-icon">🔐</div>
+
+            <h3>Change Password</h3>
+
+            <p>
+                Update your login password to keep
+                your BankEase account secure.
+            </p>
+
+            <a href="/customer/change-password" class="action-btn">
+                Change Password
             </a>
         </div>
 
     </div>
-    
-</div>
-
-<footer>
-    BankEase | Your Banking, Made Simple
-</footer>
+    <footer>
+        BankEase | Your Banking, Made Simple
+    </footer>
 
 </body>
+
 </html>

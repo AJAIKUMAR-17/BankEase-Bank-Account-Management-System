@@ -1,9 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Transaction History | BankEase</title>
 
     <style>
@@ -22,84 +23,172 @@
         header {
             background: #253746;
             color: white;
-            padding: 22px 8%;
+            padding: 20px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
         }
 
-        header h2 span {
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .brand span {
             color: #78A6A3;
         }
 
         .back-link {
             color: #B9DAD5;
             text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            color: white;
         }
 
         .container {
-            max-width: 1050px;
+            max-width: 1150px;
             margin: 45px auto;
-            padding: 25px;
+            padding: 20px;
         }
 
         .heading {
-            margin-bottom: 25px;
+            margin-bottom: 30px;
         }
 
         .heading h1 {
+            font-size: 28px;
             margin-bottom: 10px;
         }
 
         .heading p {
             color: #718087;
+            font-size: 14px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #253746, #426B70, #78A6A3);
+            color: white;
+            padding: 27px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 20px rgba(37, 55, 70, 0.12);
+        }
+
+        .summary-card p {
+            color: #DCEBE8;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .summary-card h2 {
+            font-size: 30px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 18px;
         }
 
         .table-container {
             background: white;
             padding: 25px;
-            border-radius: 12px;
+            border-radius: 14px;
             overflow-x: auto;
-            box-shadow: 0 4px 15px rgba(37, 55, 70, 0.06);
+            box-shadow: 0 5px 18px rgba(37, 55, 70, 0.07);
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
+            min-width: 650px;
         }
 
-        th, td {
-            padding: 16px;
+        th,
+        td {
+            padding: 17px 15px;
             text-align: left;
-            border-bottom: 1px solid #E1EAE7;
+            border-bottom: 1px solid #E5ECE9;
+            font-size: 14px;
         }
 
         th {
             background: #E5F0ED;
             color: #253746;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #F7FAF8;
+        }
+
+        .transaction-id {
+            font-weight: bold;
+            color: #426B70;
+        }
+
+        .transaction-type {
+            font-weight: bold;
         }
 
         .amount {
             font-weight: bold;
+            color: #176B50;
         }
 
         .empty {
             text-align: center;
-            padding: 35px;
+            padding: 45px !important;
             color: #718087;
         }
 
-        footer {
+        .empty-icon {
+            display: block;
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .footer {
             text-align: center;
-            padding: 22px;
+            padding: 25px;
             color: #718087;
+            font-size: 13px;
+            margin-top: 35px;
         }
 
-        @media (max-width: 600px) {
+        @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+
             .container {
+                margin: 25px auto;
                 padding: 15px;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+
+            .summary-card {
+                padding: 23px;
+            }
+
+            .summary-card h2 {
+                font-size: 26px;
             }
 
             .table-container {
@@ -111,60 +200,120 @@
 
 <body>
 
-<header>
-    <h2>Bank<span>Ease</span></h2>
-    <a class="back-link" href="/customer/dashboard">
-        ← Back to Dashboard
-    </a>
-</header>
+    <header>
 
-<div class="container">
+        <div class="brand">Bank<span>Ease</span></div>
 
-    <div class="heading">
-        <h1>Transaction History</h1>
-        <p>View your recent banking transactions.</p>
+        <a class="back-link" href="/customer/dashboard">
+            ← Dashboard
+        </a>
+
+    </header>
+
+    <div class="container">
+
+        <div class="heading">
+            <h1>Transaction History</h1>
+            <p>Track and review your BankEase account transactions.</p>
+        </div>
+
+        <div class="summary-card">
+
+            <p>Total Recorded Transactions</p>
+
+            <h2 th:text="${#lists.size(transactions)}">0</h2>
+
+        </div>
+
+        <!-- DATE FILTER -->
+        <div class="table-container" style="margin-bottom: 25px;">
+
+            <h2 class="section-title">Filter Transactions by Date</h2>
+
+            <form action="/customer/transactions" method="get"
+                style="display: flex; gap: 15px; flex-wrap: wrap; align-items: end;">
+
+                <div>
+                    <label>From Date</label><br>
+                    <input type="date" name="fromDate" th:value="${fromDate}" required>
+                </div>
+
+                <div>
+                    <label>To Date</label><br>
+                    <input type="date" name="toDate" th:value="${toDate}" required>
+                </div>
+
+                <button type="submit"
+                    style="background: #253746; color: white; padding: 12px 20px; border: none; border-radius: 7px; cursor: pointer;">
+                    Apply Filter
+                </button>
+
+                <a href="/customer/transactions"
+                    style="background: #E5F0ED; color: #253746; padding: 12px 20px; border-radius: 7px; text-decoration: none;">
+                    Clear Filter
+                </a>
+
+            </form>
+
+            <p th:if="${error}" th:text="${error}" style="color: #C0392B; margin-top: 12px;"></p>
+
+        </div>
+
+        <!-- TRANSACTION HEADING AND DOWNLOAD -->
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; margin-bottom: 18px;">
+
+            <h2 class="section-title" style="margin-bottom: 0;">
+                Recent Transactions
+            </h2>
+
+            <a th:href="${fromDate != null and toDate != null}
+        ? @{/customer/statement/download(fromDate=${fromDate},toDate=${toDate})}
+        : @{/customer/statement/download}"
+                style="background: #253746; color: white; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: bold;">
+                ↓ Download PDF Statement
+            </a>
+
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Transaction Type</th>
+                        <th>Amount</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="transaction : ${transactions}">
+                        <td class="transaction-id" th:text="${transaction.id}">
+                        </td>
+
+                        <td class="transaction-type" th:text="${transaction.transactionType}">
+                        </td>
+
+                        <td class="amount"> ₹ <span th:text="${transaction.amount}"></span>
+                        </td>
+                        <td th:text="${transaction.transactionDate}"></td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(transactions)}">
+
+                        <td colspan="4" class="empty">
+                            <span class="empty-icon">📋</span> No transactions found.
+                            <p style="margin-top: 8px;"> Your transactions will appear here.
+                            </p>
+                        </td>
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
-
-    <div class="table-container">
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Transaction ID</th>
-                    <th>Transaction Type</th>
-                    <th>Amount</th>
-                    <th>Date & Time</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr th:each="transaction : ${transactions}">
-                    <td th:text="${transaction.id}"></td>
-
-                    <td th:text="${transaction.transactionType}"></td>
-
-                    <td class="amount"
-                        th:text="${transaction.amount}">
-                    </td>
-
-                    <td th:text="${transaction.transactionDate}"></td>
-                </tr>
-
-                <tr th:if="${#lists.isEmpty(transactions)}">
-                    <td colspan="4" class="empty">
-                        No transactions found.
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-
+    <div class="footer"> BankEase | Your Banking, Made Simple
     </div>
-
-</div>
-
-<footer>
-    BankEase | Customer Banking Portal
-</footer>
-
 </body>
+
 </html>
