@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Holders | BankEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F1F5F2;
+            color: #253746;
+        }
+
+        header {
+            background: #253746;
+            color: white;
+            padding: 22px 7%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #253746;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #253746;
+            color: white;
+        }
+
+        tr:hover {
+            background: #F1F5F2;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 11px 18px;
+            background: #253746;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back-btn:hover {
+            background: #78A6A3;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>BankEase | Employee Portal</h1>
+    </header>
+
+    <div class="container">
+
+        <h2>🏦 Account Holders</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Account Holder</th>
+                    <th>Account Number</th>
+                    <th>Account Type</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="account : ${accounts}">
+                    <td th:text="${account.accountHolderName}"></td>
+                    <td th:text="${account.accountNumber}"></td>
+                    <td th:text="${account.accountType}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a href="/employee/dashboard" class="back-btn">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <footer>
+        BankEase | Employee Banking Management
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | BankEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F1F5F2;
+            color: #253746;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            padding: 38px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(37, 55, 70, 0.10);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #D5E1DE;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #78A6A3;
+        }
+
+        .readonly {
+            background: #F1F5F2;
+            color: #64748b;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #253746;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #426B70;
+        }
+
+        .message {
+            text-align: center;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .error {
+            color: #C0392B;
+        }
+
+        .success {
+            color: #16804A;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            text-decoration: none;
+            color: #426B70;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>My Profile</h2>
+
+        <p class="subtitle">
+            View and update your contact information.
+        </p>
+
+        <p class="message error" th:if="${error}" th:text="${error}"></p>
+
+        <p class="message success" th:if="${param.success}">
+            Profile updated successfully!
+        </p>
+
+        <form action="/customer/profile" method="post">
+
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+            <label>Account Holder Name</label>
+            <input type="text" th:value="${account.accountHolderName}" class="readonly" readonly>
+
+            <label>Account Number</label>
+            <input type="text" th:value="${account.accountNumber}" class="readonly" readonly>
+
+            <label>Email Address</label>
+            <input type="email" name="email" th:value="${account.email}" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phoneNumber" th:value="${account.phoneNumber}" pattern="[+]?[0-9]{7,15}" required>
+
+            <button type="submit">
+                Update Profile
+            </button>
+
+        </form>
+
+        <a href="/customer/dashboard" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>

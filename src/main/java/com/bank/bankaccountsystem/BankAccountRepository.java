@@ -12,4 +12,6 @@ public interface BankAccountRepository extends JpaRepository<BankAccount, Long> 
 
     Optional<BankAccount> findByAccountNumberAndEmailIgnoreCase(
             String accountNumber, String email);
+
+    boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id);
 }

@@ -28,13 +28,15 @@ public class CustomerController {
     private final CustomerUserService customerUserService;
     private final TransactionRepository transactionRepository;
     private final BankAccountService bankAccountService;
+    private final AccountFreezeRequestService freezeRequestService;
 
     public CustomerController(
             CustomerUserService customerUserService, TransactionRepository transactionRepository,
-            BankAccountService bankAccountService) {
+            BankAccountService bankAccountService, AccountFreezeRequestService freezeRequestService) {
         this.customerUserService = customerUserService;
         this.transactionRepository = transactionRepository;
         this.bankAccountService = bankAccountService;
+        this.freezeRequestService = freezeRequestService;
     }
 
     @GetMapping("/customer/register")
@@ -212,6 +214,82 @@ public class CustomerController {
         } catch (IllegalArgumentException e) {
             model.addAttribute("error", e.getMessage());
             return "customer-change-password";
+        }
+    }
+
+    @GetMapping("/customer/profile")
+    public String showCustomerProfile(Principal principal, Model model) {
+
+        CustomerUser customer = customerUserService.getCustomerByUsername(principal.getName());
+
+        model.addAttribute("account", customer.getBankAccount());
+
+        return "customer-profile";
+    }
+
+    @PostMapping("/customer/profile")
+    public String updateCustomerProfile(
+            @RequestParam String email,
+            @RequestParam String phoneNumber,
+            Principal principal,
+            Model model) {
+
+        try {
+            customerUserService.updateCustomerProfile(
+                    principal.getName(), email, phoneNumber);
+
+            return "redirect:/customer/profile?success";
+
+        } catch (IllegalArgumentException e) {
+
+            CustomerUser customer = customerUserService.getCustomerByUsername(principal.getName());
+
+            model.addAttribute("account", customer.getBankAccount());
+            model.addAttribute("error", e.getMessage());
+
+            return "customer-profile";
+        }
+    }
+
+    @GetMapping("/customer/freeze-request")
+    public String showFreezeRequestPage(
+            Principal principal, Model model) {
+
+        CustomerUser customer = customerUserService.getCustomerByUsername(principal.getName());
+
+        String accountNumber = customer.getBankAccount().getAccountNumber();
+
+        model.addAttribute("account", customer.getBankAccount());
+
+        model.addAttribute("requests",
+                freezeRequestService.getCustomerRequests(accountNumber));
+
+        return "customer-freeze-request";
+    }
+
+    @PostMapping("/customer/freeze-request")
+    public String submitFreezeRequest(
+            @RequestParam String reason,
+            Principal principal,
+            Model model) {
+
+        CustomerUser customer = customerUserService.getCustomerByUsername(principal.getName());
+
+        String accountNumber = customer.getBankAccount().getAccountNumber();
+
+        try {
+            freezeRequestService.submitRequest(accountNumber, reason);
+
+            return "redirect:/customer/freeze-request?success";
+
+        } catch (IllegalArgumentException e) {
+
+            model.addAttribute("account", customer.getBankAccount());
+            model.addAttribute("requests",
+                    freezeRequestService.getCustomerRequests(accountNumber));
+            model.addAttribute("error", e.getMessage());
+
+            return "customer-freeze-request";
         }
     }
 

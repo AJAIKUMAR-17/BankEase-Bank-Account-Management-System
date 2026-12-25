@@ -72,18 +72,22 @@
         <input type="text"
                name="fromAccountNumber"
                placeholder="Enter sender account number"
+               autocomplete="off"
                required>
 
         <label>To Account Number</label>
         <input type="text"
                name="toAccountNumber"
                placeholder="Enter receiver account number"
+               autocomplete="off"
                required>
 
         <label>Transfer Amount (₹)</label>
         <input type="number"
                name="amount"
                placeholder="Enter amount"
+               autocomplete="off"
+            
                min="0.01"
                step="0.01"
                required>
@@ -92,7 +96,7 @@
 
     </form>
 
-    <a href="/" class="back">Back to Home</a>
+    <a href="/employee/dashboard" class="back">← Back to Dashboard</a>
 
 </div>
 

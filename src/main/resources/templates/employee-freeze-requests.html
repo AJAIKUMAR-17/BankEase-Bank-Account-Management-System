@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Freeze Requests | BankEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F1F5F2;
+            color: #253746;
+            padding: 30px 5%;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: #16804A;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 14px rgba(37, 55, 70, 0.07);
+            border: 1px solid #E2EAE7;
+        }
+
+        .card p {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .approve {
+            background: #16804A;
+        }
+
+        .reject {
+            background: #C0392B;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            color: #64748b;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #426B70;
+            text-decoration: none;
+        }
+
+        @media(max-width: 550px) {
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Account Freeze Requests</h2>
+
+    <p class="subtitle">
+        Review and manage customer account freeze requests.
+    </p>
+
+    <p class="message success" th:if="${param.approved}">
+        Freeze request approved successfully!
+    </p>
+
+    <p class="message success" th:if="${param.rejected}">
+        Freeze request rejected successfully!
+    </p>
+
+    <div th:if="${#lists.isEmpty(requests)}" class="empty">
+        No account freeze requests found.
+    </div>
+
+    <div class="card" th:each="request : ${requests}">
+
+        <p>
+            <strong>Request ID:</strong>
+            <span th:text="${request.id}"></span>
+        </p>
+
+        <p>
+            <strong>Account Number:</strong>
+            <span th:text="${request.accountNumber}"></span>
+        </p>
+
+        <p>
+            <strong>Reason:</strong>
+            <span th:text="${request.reason}"></span>
+        </p>
+
+        <p>
+            <strong>Request Date:</strong>
+            <span th:text="${request.requestDate}"></span>
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <span class="status" th:text="${request.status}"></span>
+        </p>
+
+        <div class="actions"
+             th:if="${request.status == 'PENDING'}">
+
+            <form th:action="@{/employee/freeze-request/approve/{id}(id=${request.id})}"
+                  method="post">
+
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
+                <button type="submit" class="approve">
+                    Approve
+                </button>
+            </form>
+
+            <form th:action="@{/employee/freeze-request/reject/{id}(id=${request.id})}"
+                  method="post">
+
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
+                <button type="submit" class="reject">
+                    Reject
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+    <a href="/employee/dashboard" class="back">
+        ← Back to Employee Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

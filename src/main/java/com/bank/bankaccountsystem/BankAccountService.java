@@ -23,9 +23,15 @@ public class BankAccountService {
 
     public BankAccount createAccount(BankAccount account) {
 
-        if (repository.existsByAccountNumber(account.getAccountNumber())) {
-            throw new IllegalArgumentException("Account number already exists!");
-        }
+        String accountNumber;
+
+        do {
+            accountNumber = String.valueOf(
+                    new java.security.SecureRandom()
+                            .nextLong(1_000_000_000L, 10_000_000_000L));
+        } while (repository.existsByAccountNumber(accountNumber));
+
+        account.setAccountNumber(accountNumber);
 
         account.setBalance(BigDecimal.ZERO);
         account.setAccountStatus("ACTIVE");
@@ -36,8 +42,7 @@ public class BankAccountService {
     public BankAccount findAccount(String accountNumber) {
 
         return repository.findByAccountNumber(accountNumber)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Account not found!"));
+                .orElseThrow(() -> new IllegalArgumentException("Account not found!"));
     }
 
     @Transactional
@@ -123,13 +128,14 @@ public class BankAccountService {
                     "Amount must be greater than zero!");
         }
     }
+
     public java.util.List<Transaction> getTransactionHistory(String accountNumber) {
         findAccount(accountNumber);
         return transactionRepository.findByAccountNumberOrderByTransactionDateDesc(accountNumber);
     }
 
     @Transactional
-    public void transfer(String fromAccountNumber,String toAccountNumber,BigDecimal amount) {
+    public void transfer(String fromAccountNumber, String toAccountNumber, BigDecimal amount) {
         if (fromAccountNumber.equals(toAccountNumber)) {
             throw new IllegalArgumentException("Cannot transfer money to the same account!");
         }
@@ -152,7 +158,8 @@ public class BankAccountService {
         saveTransaction(toAccountNumber, "TRANSFER_RECEIVED", amount);
     }
 
-    public BankAccount updateAccount(String accountNumber,String accountHolderName,String email,String phoneNumber,String accountType) {
+    public BankAccount updateAccount(String accountNumber, String accountHolderName, String email, String phoneNumber,
+            String accountType) {
 
         BankAccount account = findAccount(accountNumber);
 
@@ -163,6 +170,7 @@ public class BankAccountService {
 
         return repository.save(account);
     }
+
     public BankAccount closeAccount(String accountNumber) {
 
         BankAccount account = findAccount(accountNumber);
@@ -172,7 +180,8 @@ public class BankAccountService {
         }
 
         if (account.getBalance().compareTo(BigDecimal.ZERO) > 0) {
-            throw new IllegalArgumentException("Please withdraw or transfer the remaining balance before closing the account!");
+            throw new IllegalArgumentException(
+                    "Please withdraw or transfer the remaining balance before closing the account!");
         }
 
         account.setAccountStatus("CLOSED");

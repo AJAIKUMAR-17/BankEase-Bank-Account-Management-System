@@ -75,16 +75,16 @@
     <form action="/create-account" method="post">
         <input type="hidden" th:name="${_csrf.parameterName}"  th:value="${_csrf.token}">
         <label>Account Holder Name</label>
-        <input type="text" name="accountHolderName" required>
+        <input type="text" name="accountHolderName" autocomplete="off"required>
 
-        <label>Account Number</label>
-        <input type="text" name="accountNumber" required>
+       
 
         <label>Email Address</label>
-        <input type="email" name="email" required>
+        <input type="email" name="email" autocomplete="off" required>
 
         <label>Phone Number</label>
-        <input type="tel" name="phoneNumber" required>
+        <input type="tel" name="phoneNumber" autocomplete="off"required>
+
 
         <label>Account Type</label>
         <select name="accountType" required>
@@ -97,7 +97,7 @@
 
     </form>
 
-    <a href="/">← Back to Home</a>
+    <a href="/employee/dashboard">Back to Dashboard</a>
 
 </div>
 

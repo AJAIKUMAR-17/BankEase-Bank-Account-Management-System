@@ -119,7 +119,7 @@
             margin-bottom: 20px;
         }
 
-        hi {
+        .details {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 20px;
@@ -151,6 +151,30 @@
             font-size: 18px;
             font-weight: bold;
             overflow-wrap: anywhere;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 14px !important;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .status-badge.active {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .status-badge.frozen {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-badge.closed {
+            background: #FEE2E2;
+            color: #991B1B;
         }
 
         .actions {
@@ -274,92 +298,126 @@
         <p class="balance-note">Your BankEase account overview</p>
     </div>
 
-    <h2 class="section-title">Account Information</h2>
+    <div class="container">
 
-    <div class="details">
+        <h2 class="section-title">Account Information</h2>
 
-        <div class="detail-card">
-            <h3>ACCOUNT NUMBER</h3>
-            <p th:text="${account.accountNumber}"></p>
+        <div class="details">
+
+            <div class="detail-card">
+                <h3>ACCOUNT NUMBER</h3>
+                <p th:text="${account.accountNumber}"></p>
+            </div>
+
+            <div class="detail-card">
+                <h3>ACCOUNT HOLDER</h3>
+                <p th:text="${account.accountHolderName}"></p>
+            </div>
+
+            <div class="detail-card">
+                <h3>ACCOUNT TYPE</h3>
+                <p th:text="${account.accountType}"></p>
+            </div>
+
+            <div class="detail-card">
+                <h3>ACCOUNT STATUS</h3>
+                <p class="status-badge" th:classappend="${account.accountStatus == 'ACTIVE'} ? ' active' :
+                       (${account.accountStatus == 'FROZEN'} ? ' frozen' : ' closed')"
+                    th:text="${account.accountStatus}">
+                </p>
+            </div>
+
         </div>
 
-        <div class="detail-card">
-            <h3>ACCOUNT HOLDER</h3>
-            <p th:text="${account.accountHolderName}"></p>
+        <h2 class="section-title">Quick Actions</h2>
+
+        <div class="actions">
+
+            <div class="action-card">
+                <div class="action-icon">📋</div>
+                <h3>Transaction History</h3>
+                <p>
+                    View your previous banking transactions
+                    and keep track of your account activity.
+                </p>
+                <a href="/customer/transactions" class="action-btn"> View Transactions</a>
+            </div>
+            <div class="action-card">
+                <div class="action-icon">💸</div>
+
+                <h3>Money Transfer</h3>
+
+                <p>
+                    Transfer money securely to another
+                    BankEase account.
+                </p>
+
+                <a href="/customer/transfer" class="action-btn">
+                    Transfer Money
+                </a>
+            </div>
+            <div class="action-card">
+                <div class="action-icon">📄</div>
+
+                <h3>Download Account Statement</h3>
+
+                <p>
+                    Download your account transaction history
+                    as a PDF document.
+                </p>
+
+                <a href="/customer/statement/download" class="action-btn">
+                    Download PDF
+                </a>
+            </div>
+            <div class="action-card">
+                <div class="action-icon">🔐</div>
+
+                <h3>Change Password</h3>
+
+                <p>
+                    Update your login password to keep
+                    your BankEase account secure.
+                </p>
+
+                <a href="/customer/change-password" class="action-btn">
+                    Change Password
+                </a>
+            </div>
+            <div class="action-card">
+                <div class="action-icon">👤</div>
+
+                <h3>My Profile</h3>
+
+                <p>
+                    View your account profile and update
+                    your email address and phone number.
+                </p>
+
+                <a href="/customer/profile" class="action-btn">
+                    View Profile
+                </a>
+            </div>
+            <div class="action-card">
+                <div class="action-icon">🔒</div>
+
+                <h3>Request Account Freeze</h3>
+
+                <p>
+                    Submit a request to temporarily freeze
+                    your bank account for security reasons.
+                </p>
+
+                <a href="/customer/freeze-request" class="action-btn">
+                    Request Freeze
+                </a>
+            </div>
+
         </div>
+        <footer>
 
-        <div class="detail-card">
-            <h3>ACCOUNT TYPE</h3>
-            <p th:text="${account.accountType}"></p>
-        </div>
-
-        <div class="detail-card">
-            <h3>ACCOUNT STATUS</h3>
-            <p th:text="${account.accountStatus}"></p>
-        </div>
-
-    </div>
-
-    <h2 class="section-title">Quick Actions</h2>
-
-    <div class="actions">
-
-        <div class="action-card">
-            <div class="action-icon">📋</div>
-            <h3>Transaction History</h3>
-            <p>
-                View your previous banking transactions
-                and keep track of your account activity.
-            </p>
-            <a href="/customer/transactions" class="action-btn"> View Transactions</a>
-        </div>
-        <div class="action-card">
-            <div class="action-icon">💸</div>
-
-            <h3>Money Transfer</h3>
-
-            <p>
-                Transfer money securely to another
-                BankEase account.
-            </p>
-
-            <a href="/customer/transfer" class="action-btn">
-                Transfer Money
-            </a>
-        </div>
-        <div class="action-card">
-            <div class="action-icon">📄</div>
-
-            <h3>Download Account Statement</h3>
-
-            <p>
-                Download your account transaction history
-                as a PDF document.
-            </p>
-
-            <a href="/customer/statement/download" class="action-btn">
-                Download PDF
-            </a>
-        </div>
-        <div class="action-card">
-            <div class="action-icon">🔐</div>
-
-            <h3>Change Password</h3>
-
-            <p>
-                Update your login password to keep
-                your BankEase account secure.
-            </p>
-
-            <a href="/customer/change-password" class="action-btn">
-                Change Password
-            </a>
-        </div>
-
-    </div>
-    <footer>
-        BankEase | Your Banking, Made Simple
-    </footer>
+            BankEase | Your Banking, Made Simple
+        </footer>
 
 </body>
 

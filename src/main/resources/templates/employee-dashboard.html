@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Employee Dashboard | BankEase</title>
 
     <style>
@@ -90,88 +89,192 @@
             padding: 25px;
             color: #64748b;
         }
+
+
+
+        .account-list {
+            width: 100%;
+            margin: 25px 0 0;
+            padding: 20px 0 0;
+            border-top: 1px solid #e5e7eb;
+            overflow-x: auto;
+        }
+
+        .account-list h2 {
+            color: #253746;
+            margin-bottom: 20px;
+        }
+
+        .account-list table {
+            width: 100%;
+            min-width: 550px;
+            border-collapse: collapse;
+        }
+
+        .account-list th,
+        .account-list td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            white-space: nowrap;
+        }
+
+        .account-list th {
+            background: #253746;
+            color: white;
+        }
+
+        .account-list tr:hover {
+            background: #F1F5F2;
+        }
+
+        .account-details {
+            margin-top: 15px;
+        }
+
+        .account-details summary {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #253746;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .account-details summary:hover {
+            background: #78A6A3;
+        }
+
+        .account-details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .account-details[open] summary {
+            background: #78A6A3;
+        }
+
+        .account-list {
+            width: 100%;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+
+        .account-list table {
+            width: 100%;
+            min-width: 550px;
+            border-collapse: collapse;
+        }
+
+        .total-accounts-card:has(.account-details[open]) {
+            grid-column: 1 / -1;
+        }
+
+        .total-accounts-card .account-list {
+            width: 100%;
+            overflow-x: visible;
+        }
+
+        .total-accounts-card .account-list table {
+            width: 100%;
+            min-width: 0;
+            table-layout: fixed;
+        }
+
+        .total-accounts-card .account-list th,
+        .total-accounts-card .account-list td {
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
     </style>
 </head>
 
 <body>
+    <header>
+        <h1>BankEase | Employee Portal</h1>
 
-<header>
-    <h1>BankEase | Employee Portal</h1>
+        <form th:action="@{/employee/logout}" method="post">
+            <button class="logout-btn" type="submit">Logout</button>
+        </form>
+    </header>
 
-    <form th:action="@{/employee/logout}" method="post">
-        <button class="logout-btn" type="submit">Logout</button>
-    </form>
-</header>
+    <div class="container">
 
-<div class="container">
-
-    <div class="welcome">
-        <h2>Welcome to Employee Dashboard</h2>
-        <p>Manage customer banking services from one place.</p>
-    </div>
-
-    <div class="services">
-
-        <div class="card">
-            <h3>🏦 Create Account</h3>
-            <p>Create a new bank account for a customer.</p>
-            <a href="/create-account">Open</a>
+        <div class="welcome">
+            <h2>Welcome to Employee Dashboard</h2>
+            <p>Manage customer banking services from one place.</p>
         </div>
 
-        <div class="card">
-            <h3>🔍 View Account</h3>
-            <p>Search and view customer account details.</p>
-            <a href="/view-account">Open</a>
+        <div class="services">
+
+            <div class="card">
+                <h3>🏦 Create Account</h3>
+                <p>Create a new bank account for a customer.</p>
+                <a href="/create-account">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>🔍 Search Account</h3>
+                <p>Search and view customer account details.</p>
+                <a href="/view-account">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>💰 Deposit</h3>
+                <p>Deposit money into a customer account.</p>
+                <a href="/deposit">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>💸 Withdraw</h3>
+                <p>Process customer withdrawals.</p>
+                <a href="/withdraw">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>🔒 Transaction Control</h3>
+                <p>Freeze or activate customer accounts.</p>
+                <a href="/transaction-control">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>📋 Transaction History</h3>
+                <p>View customer transaction records.</p>
+                <a href="/transaction-history-search">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>🔄 Money Transfer</h3>
+                <p>Process account-to-account transfers.</p>
+                <a href="/transfer">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>✏️ Update Account</h3>
+                <p>Update customer account information.</p>
+                <a href="/update-account">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>❌ Close Account</h3>
+                <p>Close an eligible customer account.</p>
+                <a href="/close-account">Open</a>
+            </div>
+            <div class="card">
+                <h3>🔐 Freeze Requests</h3>
+                <p>Review and approve or reject customer account freeze requests.</p>
+                <a href="/employee/freeze-requests">View Requests</a>
+            </div>
+            <div class="card">
+                <h3>🏦 Total Accounts</h3>
+                <p th:text="${totalAccounts}">0</p>
+
+                <a href="/employee/accounts">View Accounts</a>
+            </div>
         </div>
-
-        <div class="card">
-            <h3>💰 Deposit</h3>
-            <p>Deposit money into a customer account.</p>
-            <a href="/deposit">Open</a>
-        </div>
-
-        <div class="card">
-            <h3>💸 Withdraw</h3>
-            <p>Process customer withdrawals.</p>
-            <a href="/withdraw">Open</a>
-        </div>
-
-        <div class="card">
-            <h3>🔒 Transaction Control</h3>
-            <p>Freeze or activate customer accounts.</p>
-            <a href="/transaction-control">Open</a>
-        </div>
-
-        <div class="card">
-            <h3>📋 Transaction History</h3>
-            <p>View customer transaction records.</p>
-            <a href="/transaction-history-search">Open</a>
-        </div>
-
-        <div class="card">
-            <h3>🔄 Money Transfer</h3>
-            <p>Process account-to-account transfers.</p>
-            <a href="/transfer">Open</a>
-        </div>
-
-        <div class="card">
-            <h3>✏️ Update Account</h3>
-            <p>Update customer account information.</p>
-            <a href="/update-account">Open</a>
-        </div>
-
-        <div class="card">
-            <h3>❌ Close Account</h3>
-            <p>Close an eligible customer account.</p>
-            <a href="/close-account">Open</a>
-        </div>
-
-    </div>
-</div>
-
-<footer>
-    BankEase | Employee Banking Management
-</footer>
-
+        <footer>
+            BankEase | Employee Banking Management
+        </footer>
 </body>
+
 </html>
